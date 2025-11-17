@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\storePostsRequest;
 use Illuminate\Http\Request;
 
-class BybyPostController extends Controller
+class PostController extends Controller
 {
 
     // TODO: i will use the better way to handle validation later
@@ -28,10 +28,6 @@ class BybyPostController extends Controller
     public function index(){
         $posts = DB::table('posts')->orderBy('created_at', 'desc')->get();
         return view('pages.posts', ['posts' => $posts]);
-    }
-    public function indexApi(){
-        $posts = DB::table('posts')->orderBy('created_at', 'desc')->get();
-        return response()->json($posts);
     }
 
     public function edit($id)

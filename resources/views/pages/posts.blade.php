@@ -17,11 +17,11 @@
                         <!-- Post Title -->
                         <div class="mb-3">
                             <label for="title" class="form-label">Post Title</label>
-                            <input 
-                                type="text" 
-                                name="title" 
-                                id="title" 
-                                class="form-control @error('title') is-invalid @enderror"
+                            <input
+                                type="text"
+                                name="title"
+                                id="title"
+                                class="form-control"
                                 placeholder="Enter your post title"
                                 value="{{ isset($editMode) ? $post->title : old('title') }}"
                                 required
@@ -34,10 +34,10 @@
                         <!-- Post Content -->
                         <div class="mb-3">
                             <label for="content" class="form-label">Post Content</label>
-                            <textarea 
-                                name="content" 
-                                id="content" 
-                                rows="6" 
+                            <textarea
+                                name="content"
+                                id="content"
+                                rows="6"
                                 class="form-control @error('content') is-invalid @enderror"
                                 placeholder="Write your blog content here..."
                                 required
@@ -46,14 +46,14 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        
+
                         @if(isset($editMode))
                             <!-- Update Button -->
                         <div class="text-end">
                             <p style="color: rgb(0, 45, 128);">{{ session('success') }}</p>
                             <button type="submit" style="color: blue" class="btn btn-outline-primary px-4">
                                 Update Post
-                            </button> 
+                            </button>
                         </div>
                         @else
                             <!-- Publish Button -->
@@ -61,7 +61,7 @@
                             <p style="color: green;">{{ session('success') }}</p>
                             <button type="submit" class="btn btn-success px-4">
                                 Publish Post
-                            </button> 
+                            </button>
                         </div>
                         @endif
                     </form>

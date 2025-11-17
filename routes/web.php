@@ -7,7 +7,7 @@ Route::get('/', function () {
 });
 
 Route::get('dashboard', function () {
-    $totalPosts = app(App\Http\Controllers\BybyPostController::class)->totalPosts();
+    $totalPosts = app(App\Http\Controllers\PostController::class)->totalPosts();
     return view('pages.dashboard', compact('totalPosts'));
 })->name('dashboard');
 
@@ -19,12 +19,12 @@ Route::get('users', function () {
     return view('pages.users');
 })->name('users');
 
-Route::put('posts/store', [App\Http\Controllers\BybyPostController::class, 'store'])->name('posts.store');
+Route::put('posts/store', [App\Http\Controllers\PostController::class, 'store'])->name('posts.store');
 
-Route::get('posts', [App\Http\Controllers\BybyPostController::class, 'index'])->name('posts.index');
+Route::get('posts', [App\Http\Controllers\PostController::class, 'index'])->name('posts.index');
 
-Route::get('posts/edit/{id}', [App\Http\Controllers\BybyPostController::class, 'edit'])->name('posts.edit');
+Route::get('posts/edit/{id}', [App\Http\Controllers\PostController::class, 'edit'])->name('posts.edit');
 
-Route::put('posts/update/{id}', [App\Http\Controllers\BybyPostController::class, 'update'])->name('posts.update');
+Route::put('posts/update/{id}', [App\Http\Controllers\PostController::class, 'update'])->name('posts.update');
 
-Route::delete('posts/destroy/{id}', [App\Http\Controllers\BybyPostController::class, 'destroy'])->name('posts.destroy');
+Route::delete('posts/destroy/{id}', [App\Http\Controllers\PostController::class, 'destroy'])->name('posts.destroy');
