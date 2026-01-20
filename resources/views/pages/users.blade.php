@@ -6,19 +6,9 @@
 <div class="container mt-5">
 
     <div class="card shadow-sm rounded-3 p-4">
-        <form>
+        <form action="{{route('user.store')}}" method="POST">
+
             @csrf
-
-            <!-- Profile Picture -->
-            <div class="text-center mb-4">
-                <img 
-                     alt="Profile Picture" 
-                     class="rounded-circle" width="120" height="120">
-                <div class="mt-2">
-                    <input type="file" name="profile_photo" class="form-control mt-2" style="max-width: 300px; margin: 0 auto;">
-                </div>
-            </div>
-
             <!-- Name -->
             <div class="mb-3">
                 <label for="name" class="form-label fw-bold">Full Name</label>
@@ -39,13 +29,6 @@
                 <input type="password" class="form-control" id="password" name="password" placeholder="Leave empty to keep current">
             </div>
 
-            <!-- Bio -->
-            <div class="mb-3">
-                <label for="bio" class="form-label fw-bold">Bio</label>
-                <textarea name="bio" id="bio" class="form-control" rows="3" 
-                          placeholder="Write something about yourself...">{{ old('bio') }}</textarea>
-            </div>
-
             <!-- Buttons -->
             <div class="d-flex justify-content-between mt-4">
                 <button type="submit" class="btn btn-primary px-4">Save Changes</button>
@@ -54,4 +37,32 @@
         </form>
     </div>
 </div>
+<br>
+<br>
+    <ul>
+        @if(isset($users) && $users->count())
+        @foreach($users as $user)
+            <div class="card">
+                <div class="card-header">
+                   <h5 class="card-title">{{ $user->name}}</h5>
+                </div>
+                <div class="card-body">
+                    {{-- // TODO: i am creating form to show list of users in user page blade, now i am changing the code like posts. --}}
+                    <p class="card-text">{{ $user->email }}</p>
+                    <div class="text-end">
+                        {{-- // TODO: i have to change the posts.edit to users.edit and also the destroy route --}}
+                     {{-- <a href="{{ route('posts.edit', $user->id) }}" class="btn btn-primary">Edit</a> --}}
+                    {{-- <form action="{{ route('posts.destroy', $user->id) }}" method="POST" style="display:inline;"> --}}
+                        @csrf
+                        @method('DELETE')
+                    <button type="submit" class="btn btn-danger">remove</button>
+                    </form>
+                    </div>
+                </div>
+            </div>
+            <br>
+        @endforeach
+        @else
+    <p>No users found.</p>
+@endif
 @endsection

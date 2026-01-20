@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\storePostsRequest;
 use App\Models\Post;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class ApiPostController extends Controller
@@ -15,17 +17,31 @@ class ApiPostController extends Controller
      */
     public function index()
     {
-       $posts = DB::table('posts')->orderBy('created_at', 'desc')->get();
-        return response()->json($posts);
+        $post = Auth::user()->posts->sortByDesc('priority');
+       return response()->json($post);
     }
 
+    public function addFavorite($id){
+        $post = Post::findOrFail($id);
+        Auth::user()->favoritePosts()->syncWithoutDetaching($id);
+        return response()->json(['message'=>'success',
+                                    'post'=>$post]);    
+    }
+
+    public function getPostByPriority(){
+       $posts = Auth::user()->posts()->orderByRaw("FIELD(priority, 'high', 'medium', 'low')")->get();
+        return response()->json($posts, 200);
+    }
     /**
      * Store a newly created resource in storage.
      */
     public function store(storePostsRequest $request)
     {
-        Post::create($request->validated());
-        return response()->json(['message' => 'Post created.']);
+        $user_id = Auth::user()->id;
+        $validatedData = $request->validated();
+        $validatedData['user_id'] = $user_id;
+        Post::create($validatedData);
+        return response()->json(['message' => 'post created successfully']);
     }
 
     /**
@@ -60,5 +76,45 @@ class ApiPostController extends Controller
         $post = Post::find($id);
         $post->delete();
         return response()->json(['message' => 'Post deleted.']);
+    }
+
+    public function showProfiles()
+    {
+        //
+    }
+
+    /**
+     * this function return all favorite posts by authenticated user.
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function favoritePosts(){
+          $user = Auth::user();
+          $posts = $user->favoritePosts()->get();
+          return response()->json($posts);
+    }
+
+    /**
+     * this function user by admin api to get all the posts for all users.
+     * @param $user_id
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function favoritePostFor($user_id){
+        $user = User::findOrFail($user_id);
+        $posts = $user->favoritePosts()->get();
+        if($posts){
+            return response()->json($posts);
+        }
+        return response()->json(['message' => 'Unauthenticated'], 401);
+        }
+
+        /**
+         * this return all users that put this post as favorite
+         * @param $post_id
+         * @return \Illuminate\Http\JsonResponse
+         */
+    public function postFavoriteBy($post_id){
+        $post = Post::findOrFail($post_id);
+        $users = $post->favoriteBy()->get();
+        return response()->json($users);
     }
 }

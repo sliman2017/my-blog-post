@@ -5,7 +5,9 @@ use App\Models\Post;
 use Illuminate\Support\Facades\DB;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\AddTagPostRequests;
 use App\Http\Requests\storePostsRequest;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
@@ -22,7 +24,7 @@ class PostController extends Controller
     public function store(storePostsRequest $request)
     {
         Post::create($request->validated());
-        return redirect()->route ('posts.index')->with('success', 'Post created.');
+        return redirect()->route('posts.index')->with('success', 'Post created.');
     }
 
     public function index(){
@@ -43,6 +45,7 @@ class PostController extends Controller
         $post = Post::updateOrcreate(
             ['id'=>$id],
             [
+                'user_id' => $request->input('user_id'),
                 'title' => $request->input('title'),
                 'content' => $request->input('content')
             ]
@@ -64,6 +67,32 @@ class PostController extends Controller
         } else {
             return redirect()->route('posts.index')->with('error', 'Post not found.');
         }
+    }
+
+    public function addTags(AddTagPostRequests $request, $id, $idtag){
+        $post = Post::findOrFail($id);
+        $post->tags()->attach($idtag);    
+        return response()->json('tags added successfully!', 200);
+    }
+
+    public function getPostTags($id){
+        $post = Post::findOrFail($id);
+        $tags = $post->tags;
+        return response()->json($tags);
+    }
+
+    public function getTagPosts($id){
+        $tag = Tag::findOrFail($id);
+        $posts = $tag->posts;
+        return response()->json($posts);
+    }
+
+    public function getAllPost(){
+        $posts = Post::all();
+        return response()->json([
+            'message'=>'you must be and admin',
+            'posts'=>$posts
+        ]);
     }
 
 }

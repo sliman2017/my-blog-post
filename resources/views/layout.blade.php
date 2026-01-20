@@ -18,7 +18,7 @@
                 <a href="{{ route('posts.index') }}" class="nav-link text-white">Posts</a>
             </li>
             <li class="nav-item">
-                <a href="{{ route('users') }}" class="nav-link text-white">Users</a>
+                <a href="{{ route('users.index') }}" class="nav-link text-white">Users</a>
             </li>
             <li class="nav-item">
                 <a href="{{ route('settings') }}" class="nav-link text-white">Settings</a>

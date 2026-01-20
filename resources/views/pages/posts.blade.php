@@ -14,6 +14,23 @@
                     <form action="{{ isset($editMode) ? route('posts.update', $post->id) : route('posts.store') }}" method="POST">
                         @csrf
                         @method('PUT')
+                        <!-- user id for testing /here it must be gotten auto from user session. -->
+                        <div class="mb-3">
+                            <label for="user_id" class="form-label">User ID</label>
+                            <input
+                                type="number"
+                                name="user_id"
+                                id="user_id"
+                                class="form-control @error('user_id') is-invalid @enderror"
+                                placeholder="Enter your user_id"
+                                value="{{ isset($editMode) ? $post->user_id : old('user_id') }}"
+                                required
+                            >
+                            @error('user_id')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
                         <!-- Post Title -->
                         <div class="mb-3">
                             <label for="title" class="form-label">Post Title</label>
@@ -21,7 +38,7 @@
                                 type="text"
                                 name="title"
                                 id="title"
-                                class="form-control"
+                                class="form-control @error('title') is-invalid @enderror"
                                 placeholder="Enter your post title"
                                 value="{{ isset($editMode) ? $post->title : old('title') }}"
                                 required
